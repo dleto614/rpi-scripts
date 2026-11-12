@@ -39,8 +39,9 @@ do
       shift 2
       ;;
     -p)
-      PASSWORD="$2"
-      shift 2
+      PASSWORD="${2:-}"
+      shift
+      [[ $# -gt 0 && "$PASSWORD" != -* ]] && shift
       ;;
     --open)
       OPEN=true
@@ -63,6 +64,7 @@ done
 
 if [[ -z "$SSID" || -z "$INTERFACE" ]]
 then
+  echo "[!] Error: SSID and interface must both be inputted"
   exit_error
   exit 1
 fi
