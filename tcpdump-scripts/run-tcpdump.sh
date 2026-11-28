@@ -48,6 +48,7 @@ then
     exit 1
 fi
 
+echo "[*] Creating new directory to store the pcap files (this is done on every run with mkdir -p)"
 sudo mkdir -p /var/log/tcpdump
 
 # Run tcpdump command:
