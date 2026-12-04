@@ -45,8 +45,8 @@ fi
 # Create the bridge.
 echo "[*] Create bridge on interface: $BRIDGE_INTERFACE"
     
-# Command to create bridge: ip link add br0 type bridge
-sudo ip link add "$BRIDGE_INTERFACE" type bridge
+# Command to create bridge: ip link add br0 type bridge stp_state 0 forward_delay 0
+sudo ip link add "$BRIDGE_INTERFACE" type bridge stp_state 0 forward_delay 0
 
 # Loop through the list of interfaces and enslave to the bridge we created above.
 for interface in "${INTERFACES_TO_BRIDGE[@]}"
@@ -64,9 +64,5 @@ done
 # Bring up the bridge.
 echo "[*] Bringing up the bridge at interface: "$BRIDGE_INTERFACE""
 sudo ip link set "$BRIDGE_INTERFACE" up
-
-# Now get a lease on the bridge.
-echo "[*] Requesting a DHCP lease via dhcpcd on: $BRIDGE_INTERFACE"
-sudo dhcpcd -q -w "$BRIDGE_INTERFACE"
 
 echo "[*] Done setting up the bridge. To check run 'brctl show'"
