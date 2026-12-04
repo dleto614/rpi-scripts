@@ -35,7 +35,7 @@ done
 # Create the bridge.
 echo "[*] Create bridge on interface: $BRIDGE_INTERFACE"
     
-# Command to create bridge:  ip link add br0 type bridge
+# Command to create bridge: ip link add br0 type bridge
 sudo ip link add "$BRIDGE_INTERFACE" type bridge
 
 # Loop through the list of interfaces and enslave to the bridge we created above.
