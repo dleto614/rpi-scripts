@@ -43,6 +43,8 @@ for interface in "${INTERFACES_TO_BRIDGE[@]}"
 do
     echo "[*] Bridging $interface to the bridge: $BRIDGE_INTERFACE"
     
+    sudo ip addr flush dev "$interface"
+
     # Command: sudo ip link set eth0 master br0
     sudo ip link set "$interface" master "$BRIDGE_INTERFACE"
     sudo ip link set "$interface" up
@@ -50,6 +52,11 @@ do
 done
 
 # Bring up the bridge.
+echo "[*] Bringing up the bridge at interface: "$BRIDGE_INTERFACE""
 sudo ip link set "$BRIDGE_INTERFACE" up
+
+# Now get a lease on the bridge.
+echo "[*] Setting the lease via dhclient on the bridge interface: "$BRIDGE_INTERFACE""
+sudo dhclient "$BRIDGE_INTERFACE"
 
 echo "[*] Done setting up the bridge. To check run 'brctl show'"
