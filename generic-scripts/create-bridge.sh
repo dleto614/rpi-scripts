@@ -32,7 +32,7 @@ do
     esac
 done
 
-if [[ -z "$BRIDGE_INTERFACE " || -z "$INTERFACES_TO_BRIDGE "]]
+if [[ -z "$BRIDGE_INTERFACE" || -z "$INTERFACES_TO_BRIDGE" ]]
 then
     echo "[!] Bridge interface and/or interfaces to bridge must be specified"
     echo ""
