@@ -32,6 +32,16 @@ do
     esac
 done
 
+if [[ -z "$BRIDGE_INTERFACE " || -z "$INTERFACES_TO_BRIDGE "]]
+then
+    echo "[!] Bridge interface and/or interfaces to bridge must be specified"
+    echo ""
+    echo "---------------"
+    exit_error
+    exit 1
+fi
+
+
 # Create the bridge.
 echo "[*] Create bridge on interface: $BRIDGE_INTERFACE"
     
@@ -56,7 +66,7 @@ echo "[*] Bringing up the bridge at interface: "$BRIDGE_INTERFACE""
 sudo ip link set "$BRIDGE_INTERFACE" up
 
 # Now get a lease on the bridge.
-echo "[*] Setting the lease via dhclient on the bridge interface: "$BRIDGE_INTERFACE""
-sudo dhclient "$BRIDGE_INTERFACE"
+echo "[*] Requesting a DHCP lease via dhcpcd on: $BRIDGE_INTERFACE"
+sudo dhcpcd -q -w "$BRIDGE_INTERFACE"
 
 echo "[*] Done setting up the bridge. To check run 'brctl show'"
