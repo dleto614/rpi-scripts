@@ -65,4 +65,8 @@ done
 echo "[*] Bringing up the bridge at interface: "$BRIDGE_INTERFACE""
 sudo ip link set "$BRIDGE_INTERFACE" up
 
+# Now get a lease on the bridge.
+echo "[*] Requesting a DHCP lease via dhcpcd on: $BRIDGE_INTERFACE"
+sudo dhcpcd -q -w "$BRIDGE_INTERFACE"
+
 echo "[*] Done setting up the bridge. To check run 'brctl show'"
